@@ -1,6 +1,8 @@
-# Galería de clientes
+# Rococó — Galería de clientes
 
-Plataforma privada para entregar fotos: tus clientes entran con un enlace (y contraseña si quieres), ven las fotos, marcan sus favoritas, te envían su selección y descargan **los archivos originales, byte por byte, sin ninguna pérdida de calidad**.
+Plataforma privada de **Rococó** para entregar fotos. El logo está en `public/assets/brand/` (si cambias el archivo `logo.png`, `logo-white.png` o `favicon.png`, se actualiza en toda la plataforma).
+
+Tus clientes entran con un enlace (y contraseña si quieres), ven las fotos, marcan sus favoritas, te envían su selección y descargan **los archivos originales, byte por byte, sin ninguna pérdida de calidad**.
 
 ## Qué incluye
 
@@ -56,7 +58,7 @@ docker build -t galeria .
 docker run -d --name galeria --restart unless-stopped -p 3000:3000 \
   -v /srv/galeria:/data \
   -e ADMIN_PASSWORD='tu-clave' -e SESSION_SECRET="$(openssl rand -hex 32)" \
-  -e STUDIO_NAME='Tu Estudio' galeria
+  -e STUDIO_NAME='Rococó' galeria
 ```
 
 Para HTTPS con tu dominio, pon delante [Caddy](https://caddyserver.com) con un `Caddyfile` así:

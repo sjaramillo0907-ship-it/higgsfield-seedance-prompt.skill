@@ -18,7 +18,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, 'data'));
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_SECRET = process.env.SESSION_SECRET || '';
-const STUDIO_NAME = process.env.STUDIO_NAME || 'Mi Estudio';
+const STUDIO_NAME = process.env.STUDIO_NAME || 'Rococó';
 const MAX_UPLOAD_MB = Number(process.env.MAX_UPLOAD_MB) || 300;
 
 if (!ADMIN_PASSWORD || !SESSION_SECRET) {

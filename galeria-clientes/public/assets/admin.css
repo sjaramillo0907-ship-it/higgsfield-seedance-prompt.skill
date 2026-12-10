@@ -2,7 +2,8 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px clamp(16px, 4vw, 48px); border-bottom: 1px solid var(--line); background: var(--surface);
 }
-.logo { font-family: var(--serif); font-size: 24px; text-decoration: none; }
+.logo { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 24px; text-decoration: none; color: var(--brand); }
+.logo img { width: 36px; height: auto; }
 .wrap { max-width: 1240px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 48px) 80px; }
 .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
 .head h1 { font-size: 44px; line-height: 1.05; }
@@ -57,14 +58,14 @@
   border: 1.5px dashed #cfc7bc; border-radius: 14px; background: var(--surface);
   padding: 30px; text-align: center; cursor: pointer; margin-bottom: 26px; transition: all .15s;
 }
-.dropzone:hover, .dropzone.over { border-color: var(--ink); background: #fffdfa; }
+.dropzone:hover, .dropzone.over { border-color: var(--brand); background: #fffdfa; }
 .dz-inner { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .dz-inner svg { width: 30px; height: 30px; color: var(--muted); }
 .dz-inner strong { font-weight: 500; font-size: 16px; }
 .dz-inner span { font-size: 13px; }
 .progress { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
 .progress-bar { flex: 1; height: 6px; background: #eee8e0; border-radius: 99px; overflow: hidden; }
-.progress-bar div { height: 100%; width: 0; background: var(--ink); transition: width .2s; }
+.progress-bar div { height: 100%; width: 0; background: var(--brand); transition: width .2s; }
 .progress span { font-size: 13px; color: var(--muted); min-width: 140px; text-align: right; }
 
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -72,7 +73,7 @@
 .tabs { display: flex; gap: 4px; }
 .tab { border: 0; background: none; cursor: pointer; padding: 8px 12px; border-radius: 999px; font: 500 13px var(--sans); color: var(--muted); }
 .tab span { font-weight: 400; opacity: .7; }
-.tab.active { color: var(--ink); background: #efeae3; }
+.tab.active { color: var(--brand); background: #f6e9ea; }
 
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .ph { position: relative; aspect-ratio: 1; background: #ece7e0; border-radius: 6px; overflow: hidden; }

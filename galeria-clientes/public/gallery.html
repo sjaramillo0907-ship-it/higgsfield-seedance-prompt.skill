@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Galería</title>
+  <title>Rococó</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -14,7 +16,7 @@
   <!-- Acceso con contraseña -->
   <section class="gate" id="gate" hidden>
     <form class="gate-card" id="gateForm">
-      <div class="brand" data-studio></div>
+      <img class="gate-logo" src="/assets/brand/logo.png" alt="Rococó">
       <h1 id="gateTitle"></h1>
       <p id="gateClient">Esta galería es privada</p>
       <div class="field"><input type="password" id="gatePass" placeholder="Contraseña" autocomplete="current-password" required></div>
@@ -26,6 +28,7 @@
   <!-- Mensaje (expirada / no existe) -->
   <section class="gate" id="notice" hidden>
     <div class="gate-card">
+      <img class="gate-logo" src="/assets/brand/logo.png" alt="Rococó">
       <h1 id="noticeTitle">Galería no disponible</h1>
       <p id="noticeText"></p>
     </div>
@@ -35,7 +38,7 @@
     <header class="hero" id="hero">
       <div class="hero-img" id="heroImg"></div>
       <div class="hero-text">
-        <div class="brand" data-studio></div>
+        <img class="hero-logo" src="/assets/brand/logo-white.png" alt="Rococó">
         <h1 id="title"></h1>
         <div class="hero-meta" id="meta"></div>
         <a class="btn light" href="#grid">Ver galería</a>
@@ -44,6 +47,7 @@
 
     <nav class="bar" id="bar">
       <div class="bar-left">
+        <img class="bar-logo" src="/assets/brand/logo.png" alt="Rococó">
         <span class="bar-title" id="barTitle"></span>
         <div class="tabs">
           <button class="tab active" data-view="all">Todas <span id="countAll"></span></button>
@@ -67,7 +71,7 @@
     </div>
     <section class="grid" id="grid"></section>
 
-    <footer class="foot"><span data-studio></span> · Fotos en calidad original</footer>
+    <footer class="foot"><img src="/assets/brand/logo.png" alt="Rococó"><span>Fotos en calidad original</span></footer>
   </main>
 
   <!-- Visor -->

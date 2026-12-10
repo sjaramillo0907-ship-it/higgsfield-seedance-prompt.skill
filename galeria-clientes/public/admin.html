@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Panel · Galerías</title>
+  <title>Panel · Rococó</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/brand/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
@@ -13,7 +15,7 @@
 <body>
   <section class="gate" id="login" hidden>
     <form class="gate-card" id="loginForm">
-      <div class="brand" data-studio></div>
+      <img class="gate-logo" src="/assets/brand/logo.png" alt="Rococó">
       <h1>Panel del fotógrafo</h1>
       <p>Ingresa para gestionar tus galerías</p>
       <div class="field"><input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password" required></div>
@@ -24,7 +26,7 @@
 
   <div id="shell" hidden>
     <header class="top">
-      <a href="/admin" class="logo" data-studio></a>
+      <a href="/admin" class="logo"><img src="/assets/brand/logo.png" alt=""><span data-studio></span></a>
       <div class="top-actions">
         <button class="btn ghost sm" id="logoutBtn">Salir</button>
       </div>

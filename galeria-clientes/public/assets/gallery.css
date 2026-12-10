@@ -14,11 +14,12 @@
 }
 @keyframes heroIn { to { transform: scale(1); } }
 .hero-text { position: relative; text-align: center; padding: 0 24px 12vh; }
+.hero-logo { width: 96px; height: auto; margin: 0 auto 26px; }
 .hero .brand { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; opacity: .85; margin-bottom: 18px; }
 .hero h1 { font-size: clamp(42px, 7vw, 84px); line-height: 1.02; margin-bottom: 14px; }
 .hero-meta { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; opacity: .9; margin-bottom: 32px; }
 .btn.light { background: transparent; border-color: rgba(255,255,255,.8); color: #fff; }
-.btn.light:hover { background: #fff; color: var(--ink); opacity: 1; }
+.btn.light:hover { background: #fff; border-color: #fff; color: var(--brand); }
 
 /* ---------- Barra ---------- */
 .bar {
@@ -30,6 +31,7 @@
 }
 .bar-left, .bar-right { display: flex; align-items: center; gap: 22px; }
 .bar-right { gap: 10px; }
+.bar-logo { width: 34px; height: auto; flex: none; }
 .bar-title { font-family: var(--serif); font-size: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 32vw; }
 .tabs { display: flex; gap: 4px; }
 .tab {
@@ -37,7 +39,8 @@
   font: 500 13px var(--sans); color: var(--muted);
 }
 .tab span { opacity: .7; font-weight: 400; }
-.tab.active { color: var(--ink); background: #efeae3; }
+.tab.active { color: var(--brand); background: #f6e9ea; }
+.foot img { width: 44px; height: auto; }
 
 /* ---------- Cuadrícula ---------- */
 .grid {
@@ -83,7 +86,7 @@
 
 .empty { text-align: center; padding: 80px 20px; color: var(--muted); font-size: 16px; }
 .heart-inline { color: var(--heart); }
-.foot { text-align: center; padding: 30px 20px 50px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.foot { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 30px 20px 50px; color: var(--muted); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 
 /* ---------- Visor ---------- */
 .lb {
@@ -113,7 +116,8 @@
 @media (max-width: 720px) {
   .grid { --row: 150px; gap: 4px; padding: 4px; }
   .bar { flex-wrap: wrap; gap: 8px; }
-  .bar-title { display: none; }
+  .bar-logo { width: 34px; height: auto; flex: none; }
+.bar-title { display: none; }
   .bar-left, .bar-right { width: 100%; justify-content: space-between; }
   .bar-right .btn { flex: 1; }
   .lb-stage { padding: 0 0 12px; }
