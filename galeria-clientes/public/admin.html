@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Galerías</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <section class="gate" id="login" hidden>
+    <form class="gate-card" id="loginForm">
+      <div class="brand" data-studio></div>
+      <h1>Panel del fotógrafo</h1>
+      <p>Ingresa para gestionar tus galerías</p>
+      <div class="field"><input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password" required></div>
+      <div class="error" id="loginError"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <div id="shell" hidden>
+    <header class="top">
+      <a href="/admin" class="logo" data-studio></a>
+      <div class="top-actions">
+        <button class="btn ghost sm" id="logoutBtn">Salir</button>
+      </div>
+    </header>
+
+    <!-- Lista -->
+    <main class="wrap" id="listView" hidden>
+      <div class="head">
+        <div>
+          <h1>Galerías</h1>
+          <p class="muted" id="summary"></p>
+        </div>
+        <button class="btn" id="newBtn">+ Nueva galería</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="empty-state" id="emptyList" hidden>
+        <h2>Crea tu primera galería</h2>
+        <p class="muted">Sube las fotos de una sesión y comparte el enlace con tu cliente.</p>
+        <button class="btn" onclick="document.getElementById('newBtn').click()">+ Nueva galería</button>
+      </div>
+    </main>
+
+    <!-- Detalle -->
+    <main class="wrap" id="detailView" hidden>
+      <a href="/admin" class="back">← Todas las galerías</a>
+      <div class="head">
+        <div>
+          <h1 id="dTitle"></h1>
+          <p class="muted" id="dMeta"></p>
+        </div>
+        <div class="head-actions">
+          <a class="btn ghost" id="dOpen" target="_blank">Ver como cliente</a>
+          <button class="btn" id="dCopy">Copiar enlace</button>
+        </div>
+      </div>
+
+      <div class="share" id="dShare"></div>
+
+      <div class="stats" id="dStats"></div>
+
+      <div class="submission" id="dSubmission" hidden></div>
+
+      <div class="dropzone" id="drop">
+        <input type="file" id="fileInput" multiple hidden>
+        <div class="dz-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V4m0 0l-5 5m5-5l5 5M5 20h14"/></svg>
+          <strong>Arrastra aquí las fotos</strong>
+          <span class="muted">o <u>haz clic para elegirlas</u> · se guardan en calidad original, sin compresión</span>
+        </div>
+        <div class="progress" id="progress" hidden>
+          <div class="progress-bar"><div id="progressFill"></div></div>
+          <span id="progressText"></span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab active" data-filter="all">Todas <span id="tAll"></span></button>
+          <button class="tab" data-filter="fav">Elegidas por el cliente <span id="tFav"></span></button>
+        </div>
+        <div class="toolbar-right">
+          <a class="btn ghost sm" id="dTxt">Lista de nombres (.txt)</a>
+          <a class="btn ghost sm" id="dZipFav">ZIP de elegidas</a>
+          <button class="btn ghost sm" id="dSettings">Ajustes</button>
+        </div>
+      </div>
+      <div class="photos" id="dPhotos"></div>
+    </main>
+  </div>
+
+  <!-- Crear / editar galería -->
+  <dialog id="galDlg">
+    <form id="galForm" method="dialog">
+      <h2 id="galDlgTitle">Nueva galería</h2>
+      <div class="field"><label>Título</label><input name="title" placeholder="Boda Ana & Luis" required></div>
+      <div class="row">
+        <div class="field"><label>Cliente</label><input name="client" placeholder="Ana Martínez"></div>
+        <div class="field"><label>Fecha del evento</label><input name="eventDate" type="date"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Contraseña <span id="passHint"></span></label><input name="password" placeholder="Opcional" autocomplete="new-password"></div>
+        <div class="field"><label>Disponible hasta</label><input name="expiresAt" type="date"></div>
+      </div>
+      <label class="check"><input type="checkbox" name="allowDownload" checked> Permitir descargas en calidad original</label>
+      <label class="check" id="removePassRow" hidden><input type="checkbox" name="removePassword"> Quitar contraseña</label>
+      <div class="error" id="galError"></div>
+      <div class="actions spread">
+        <button class="btn danger" type="button" id="deleteGal" hidden>Eliminar galería</button>
+        <span></span>
+        <div class="actions">
+          <button class="btn ghost" value="cancel" formnovalidate>Cancelar</button>
+          <button class="btn" value="ok" id="galSave">Crear</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="/assets/admin.js"></script>
+</body>
+</html>

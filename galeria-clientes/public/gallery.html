@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Galería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/gallery.css">
+</head>
+<body>
+  <!-- Acceso con contraseña -->
+  <section class="gate" id="gate" hidden>
+    <form class="gate-card" id="gateForm">
+      <div class="brand" data-studio></div>
+      <h1 id="gateTitle"></h1>
+      <p id="gateClient">Esta galería es privada</p>
+      <div class="field"><input type="password" id="gatePass" placeholder="Contraseña" autocomplete="current-password" required></div>
+      <div class="error" id="gateError"></div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Mensaje (expirada / no existe) -->
+  <section class="gate" id="notice" hidden>
+    <div class="gate-card">
+      <h1 id="noticeTitle">Galería no disponible</h1>
+      <p id="noticeText"></p>
+    </div>
+  </section>
+
+  <main id="app" hidden>
+    <header class="hero" id="hero">
+      <div class="hero-img" id="heroImg"></div>
+      <div class="hero-text">
+        <div class="brand" data-studio></div>
+        <h1 id="title"></h1>
+        <div class="hero-meta" id="meta"></div>
+        <a class="btn light" href="#grid">Ver galería</a>
+      </div>
+    </header>
+
+    <nav class="bar" id="bar">
+      <div class="bar-left">
+        <span class="bar-title" id="barTitle"></span>
+        <div class="tabs">
+          <button class="tab active" data-view="all">Todas <span id="countAll"></span></button>
+          <button class="tab" data-view="fav">Favoritas <span id="countFav"></span></button>
+        </div>
+      </div>
+      <div class="bar-right">
+        <button class="btn ghost sm" id="submitBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l5 5L20 7"/></svg>
+          <span>Enviar selección</span>
+        </button>
+        <a class="btn sm dl-only" id="zipBtn" href="#">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+          <span id="zipLabel">Descargar todo</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="empty" id="emptyFav" hidden>
+      <p>Aún no has marcado favoritas.<br>Toca el <span class="heart-inline">♥</span> en las fotos que más te gusten.</p>
+    </div>
+    <section class="grid" id="grid"></section>
+
+    <footer class="foot"><span data-studio></span> · Fotos en calidad original</footer>
+  </main>
+
+  <!-- Visor -->
+  <div class="lb" id="lb" hidden>
+    <div class="lb-top">
+      <span id="lbCount"></span>
+      <span class="lb-name" id="lbName"></span>
+      <div class="lb-actions">
+        <button class="icon-btn" id="lbFav" title="Favorita (F)">
+          <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.6 3.9 4 7.4 4c2 0 3.6 1.1 4.6 2.7C13 5.1 14.6 4 16.6 4c3.5 0 5.9 3.6 4.7 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></svg>
+        </button>
+        <a class="icon-btn dl-only" id="lbDl" title="Descargar original">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>
+        </a>
+        <button class="icon-btn" id="lbClose" title="Cerrar (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <button class="lb-nav next" id="lbNext" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+
+  <dialog id="submitDlg">
+    <form method="dialog" id="submitForm">
+      <h2>Enviar tu selección</h2>
+      <p class="muted" id="submitInfo"></p>
+      <div class="field"><label>Tu nombre</label><input id="subName" required></div>
+      <div class="field"><label>Comentarios (opcional)</label><textarea id="subNote" placeholder="Ej.: retocar la piel en la foto 12, blanco y negro para la 30…"></textarea></div>
+      <div class="actions">
+        <button class="btn ghost" value="cancel" formnovalidate>Cancelar</button>
+        <button class="btn" value="ok">Enviar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script src="/assets/gallery.js"></script>
+</body>
+</html>

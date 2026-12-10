@@ -1,0 +1,91 @@
+:root {
+  --bg: #faf8f5;
+  --surface: #ffffff;
+  --ink: #1f1d1a;
+  --muted: #7a746c;
+  --line: #e8e3dc;
+  --accent: #1f1d1a;
+  --heart: #c2410c;
+  --ok: #3f6d4e;
+  --danger: #b42318;
+  --radius: 10px;
+  --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: 0.01em; margin: 0; }
+
+/* ---------- Controles ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 18px;
+  border: 1px solid var(--ink); border-radius: 999px;
+  background: var(--ink); color: #fff;
+  font: 500 13px/1 var(--sans); letter-spacing: 0.04em;
+  cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: opacity .15s, background .15s, color .15s;
+}
+.btn:hover { opacity: .86; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); opacity: 1; }
+.btn.danger { background: transparent; color: var(--danger); border-color: #f0c7c2; }
+.btn.sm { height: 32px; padding: 0 12px; font-size: 12px; }
+.btn svg { width: 16px; height: 16px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.field input, .field textarea, .field select {
+  height: 42px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  font: 15px var(--sans); color: var(--ink);
+}
+.field textarea { height: auto; min-height: 90px; padding: 10px 12px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+.check { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; }
+.check input { width: 18px; height: 18px; accent-color: var(--ink); }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; }
+.muted { color: var(--muted); }
+
+/* ---------- Pantalla de acceso ---------- */
+.gate {
+  min-height: 100vh; display: grid; place-items: center; padding: 24px;
+}
+.gate-card {
+  width: 100%; max-width: 380px; text-align: center;
+}
+.gate-card .brand { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+.gate-card h1 { font-size: 40px; line-height: 1.1; margin-bottom: 8px; }
+.gate-card p { color: var(--muted); margin: 0 0 28px; }
+.gate-card .field input { text-align: center; }
+.gate-card .btn { width: 100%; }
+
+/* ---------- Diálogos ---------- */
+dialog {
+  border: none; border-radius: 14px; padding: 28px; width: min(520px, calc(100vw - 32px));
+  box-shadow: 0 30px 80px rgba(0,0,0,.25); color: var(--ink);
+}
+dialog::backdrop { background: rgba(20, 18, 15, .45); }
+dialog h2 { font-size: 28px; margin-bottom: 18px; }
+dialog .actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.toast {
+  position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px;
+  font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
